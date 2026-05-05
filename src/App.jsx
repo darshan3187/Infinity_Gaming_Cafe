@@ -19,6 +19,7 @@ import {
   MousePointer2,
   Trophy
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 
 // --- Constants ---
 const BUSINESS_NAME = "Infinity Gaming Cafe";
@@ -734,6 +735,7 @@ export default function App() {
       >
         <ChevronRight className="-rotate-90" size={24} />
       </motion.button>
+      <Analytics />
     </div>
   );
 }
