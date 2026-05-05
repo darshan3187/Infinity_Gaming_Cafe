@@ -143,14 +143,14 @@ const Hero = () => {
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-40 md:pb-32">
       {/* Background with Overlay */}
       <div className="absolute inset-0 z-0">
+        <div className="grain-overlay opacity-[0.08]"></div>
         <img 
           src={HERO_IMAGE} 
           alt="Infinity Gaming Lounge" 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover grayscale-[0.2] brightness-50"
           fetchpriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90"></div>
-        <div className="absolute inset-0 bg-black/20 backdrop-blur-[2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black"></div>
       </div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10 text-center">
@@ -167,11 +167,11 @@ const Hero = () => {
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-3xl sm:text-5xl md:text-8xl font-extrabold tracking-tighter mb-4 md:mb-6 leading-[1.1]"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-4xl sm:text-6xl md:text-9xl font-bold tracking-tight mb-4 md:mb-6 leading-[1]"
         >
-          GAMING WITHOUT <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent">LIMITS.</span>
+          Gaming Without <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent italic">Limits.</span>
         </motion.h1>
 
         <motion.p 
@@ -284,9 +284,9 @@ const About = () => {
             viewport={{ once: true }}
             className="md:w-1/2"
           >
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8">
+            <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight mb-8">
               Where Ahmedabad's <br />
-              <span className="text-brand-primary">Champions</span> Rise.
+              <span className="text-brand-primary italic">Champions</span> Rise.
             </h2>
             <p className="text-gray-400 text-lg mb-8 leading-relaxed">
               At Infinity Gaming Cafe, we don't just provide a seat; we provide an arena. Founded in the heart of Naranpura, our mission is to deliver the absolute best hardware and environment for casual and professional gamers alike.
@@ -359,19 +359,13 @@ const Services = () => {
       <div className="container mx-auto px-4 md:px-8">
         <div className="text-center mb-16">
           <motion.span 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="text-brand-primary font-bold uppercase tracking-widest text-sm"
-          >
-            What We Offer
-          </motion.span>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-black mt-4"
+            className="text-brand-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block"
           >
-            The Ultimate Playbook.
-          </motion.h2>
+            Our Offerings
+          </motion.span>
+          <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight">The <span className="italic">Pro</span> Suite</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -450,8 +444,8 @@ const Pricing = () => {
     <section id="pricing" className="py-16 md:py-24 bg-brand-dark">
       <div className="container mx-auto px-4 md:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black mb-4">Pricing That Wins.</h2>
-          <p className="text-gray-400">Simple, transparent rates for world-class gaming.</p>
+          <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight mb-4">Pricing That <span className="italic">Wins.</span></h2>
+          <p className="text-gray-400 max-w-xl mx-auto">Choose your rig. Conquer your game. No hidden fees.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
@@ -504,10 +498,10 @@ const SocialProof = () => {
   return (
     <section className="py-16 md:py-24 bg-black">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 text-center md:text-left">
           <div>
-            <span className="text-brand-accent font-bold uppercase tracking-widest text-sm">Community Feedback</span>
-            <h2 className="text-4xl md:text-5xl font-black mt-4">Don't Just Take <br />Our Word For It.</h2>
+            <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight mb-4">Don't Just Take <br /> Our <span className="italic">Word</span> For It.</h2>
+            <p className="text-gray-400">Join the thousands of happy gamers at Infinity.</p>
           </div>
           <div className="bg-brand-card border border-white/10 p-6 rounded-2xl flex items-center gap-4">
             <div className="text-3xl font-black text-brand-primary">4.9</div>
@@ -561,7 +555,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-black mb-8">Visit the Arena.</h2>
+            <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight mb-8">Visit the <span className="italic">Arena.</span></h2>
             <div className="space-y-8 mb-12">
               <div className="flex gap-6">
                 <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary shrink-0">
@@ -717,10 +711,15 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <div className="section-divider" />
         <About />
+        <div className="section-divider" />
         <Services />
+        <div className="section-divider" />
         <Pricing />
+        <div className="section-divider" />
         <SocialProof />
+        <div className="section-divider" />
         <Contact />
       </main>
       <Footer />

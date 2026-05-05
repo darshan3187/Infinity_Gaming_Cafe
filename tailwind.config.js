@@ -17,6 +17,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Playfair Display"', 'serif'],
       },
     },
   },
